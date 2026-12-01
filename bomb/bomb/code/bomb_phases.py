@@ -296,18 +296,57 @@ class Button(PhaseThread):
         else:
             return str("Pressed" if self._value else "Released")
 
-# the toggle switches phase
 class Toggles(PhaseThread):
     def __init__(self, component, target, name="Toggles"):
         super().__init__(name, component, target)
 
+        self.check_frequency : float = 0.5
+        self.toggle_photo_path : str | None = None 
+
+        self.toggle_pins = [DigitalInOut(i) for i in (board.D12, board.D16, board.D20, board.D21)]
+
+        for pin in self.toggle_pins : 
+            pin.direction = Direction.INPUT
+            pin.pull = Pull.DOWN
+
+        self.photos : dict = {
+            "Grinch" : "1010",
+	        "Cindy"	 : "0110",
+	        "Max"	 : "1111",
+	        "Sleigh" : "0011"
+        }
+
+        self.combination : int | None = None 
+
+        self.choice : int = randint(0, 3)
+
+        match self.choice : 
+            case 0 : 
+                self.combination = self.photos["Grinch"]
+                self.toggle_photo_path = "bomb/bomb/code/the_grinch.png"
+            case 1 : 
+                self.combination = self.photos["Cindy"]
+                self.toggle_photo_path = "bomb/bomb/code/cindy_lou_who.png"
+            case 2 : 
+                self.combination = self.photos["Max"]
+                self.toggle_photo_path = "bomb/bomb/code/max.png"
+            case 3 :
+                self.combination = self.photos["Sleigh"]
+                self.toggle_photo_path = "bomb/bomb/code/sleigh.png" 
+
     # runs the thread
     def run(self):
         self._running = True
-        while (True):
+        while (self._running):
             # get the toggle switch value
             self._value = "".join([str(int(pin.value)) for pin in self._pins])
-            sleep(0.1)
+
+            if self._value == self.combination : 
+                self._running = False
+                self._defused = True 
+
+            sleep(self.check_frequency)
+
         self._running = False
 
 
@@ -318,17 +357,6 @@ class Toggles(PhaseThread):
         else:
             # TODO
             pass
-
-# initialize the LCD
-WIDTH = 800
-HEIGHT = 600
-window = Tk()
-gui = Lcd(window)
-
-i2c = baord.I2C()
-display.brightness = 0.5
-timer = Timer(COUNTDOWN, display)
-gui.setTimer(timer)
 
 # keypad
 keypad_cols = [DigitalInOut(i) for i in (board.D10, board.D9, board.D11)]
