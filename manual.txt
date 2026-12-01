@@ -3,8 +3,8 @@ Christmas Theme
 The grinch created the bomb to destroy all of Santa's presents
 Defuse the bomb to save Christmas
 
-If you get a phase correct, the button shows green for 3 seconds
-If you get a phase wrong, the button shows red for 3 seconds
+If you get a phase correct, the button shows green for 3 seconds, Plays a ding
+If you get a phase wrong, the button shows red for 3 seconds, Plays an error sound
 
 Phase 1
     Solid color button corresponds to what wire to pull
