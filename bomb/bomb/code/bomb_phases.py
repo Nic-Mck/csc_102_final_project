@@ -5,7 +5,7 @@
 #################################
 
 # import the configs
-#from bomb_configs import *
+from bomb_configs import *
 # other imports
 import os
 import sys
@@ -15,7 +15,7 @@ from threading import Thread
 from time import sleep
 from random import randint
 import board
-#from digitalio import DigitalInOut, Direction, Pull
+from digitalio import DigitalInOut, Direction, Pull
 #########
 # classes
 #########
