@@ -13,6 +13,7 @@ from threading import Thread
 from time import sleep
 import os
 import sys
+import random
 
 #########
 # classes
@@ -145,6 +146,7 @@ class Timer(PhaseThread):
     def __init__(self, component, initial_value, name="Timer"):
         super().__init__(name, component)
         # the default value is the specified initial value
+        self._initial_value = initial_value
         self._value = initial_value
         # is the timer paused?
         self._paused = False
@@ -182,6 +184,9 @@ class Timer(PhaseThread):
         self._paused = not self._paused
         # blink the 7-segment display when paused
         self._component.blink_rate = (2 if self._paused else 0)
+
+    def reset(self) : 
+        self._value = self._initial_value
 
     # returns the timer as a string (mm:ss)
     def __str__(self):
@@ -227,13 +232,22 @@ class Keypad(PhaseThread):
 
 # the jumper wires phase
 class Wires(PhaseThread):
-    def __init__(self, component, target, name="Wires"):
+    def __init__(self, component, target, combination:list[int], name="Wires"):
         super().__init__(name, component, target)
+
+        self._combination = combination
+        self._status = [1,1,1,1] # 1 represents connected wire, 0 represpents cut wire
+        self._check_interval = 0.5
+
+    def check_combination(self) : 
+        if self._status == self._combination : 
+            self._defused = True 
 
     # runs the thread
     def run(self):
-        # TODO
-        pass
+        while not self._defused : 
+            self.check_combination()
+            sleep(self._check_interval)
 
     # returns the jumper wires state as a string
     def __str__(self):
@@ -299,10 +313,48 @@ class Toggles(PhaseThread):
     def __init__(self, component, target, name="Toggles"):
         super().__init__(name, component, target)
 
+        self.check_frequency : float = 0.5
+        self.toggle_photo_path : str | None = None 
+
+        self.toggle_pins = [DigitalInOut(i) for i in (board.D12, board.D16, board.D20, board.D21)]
+
+        for pin in self.toggle_pins : 
+            pin.direction = Direction.INPUT
+            pin.pull = Pull.DOWN
+
+        self.photos : dict = {
+            "Grinch" : "1010",
+	        "Cindy"	 : "0110",
+	        "Max"	 : "1111",
+	        "Sleigh" : "0011"
+        }
+
+        self.combination : int | None = None 
+
+        self.choice : int = randint(0, 3)
+
+        match self.choice : 
+            case 0 : 
+                self.combination = self.photos["Grinch"]
+                self.toggle_photo_path = "bomb/bomb/code/the_grinch.png"
+            case 1 : 
+                self.combination = self.photos["Cindy"]
+                self.toggle_photo_path = "bomb/bomb/code/cindy_lou_who.png"
+            case 2 : 
+                self.combination = self.photos["Max"]
+                self.toggle_photo_path = "bomb/bomb/code/max.png"
+            case 3 :
+                self.combination = self.photos["Sleigh"]
+                self.toggle_photo_path = "bomb/bomb/code/sleigh.png"
+
     # runs the thread
     def run(self):
-        # TODO
-        pass
+        while True : 
+            # Check inputted combination
+            # If correct -> 
+            #   finish this phase 
+            #   Update phase completed %
+            sleep(self.check_frequency)
 
     # returns the toggle switches state as a string
     def __str__(self):
@@ -311,3 +363,10 @@ class Toggles(PhaseThread):
         else:
             # TODO
             pass
+
+
+def main () :
+    print("Main")
+
+if __name__ == "__main__" : 
+    main()
