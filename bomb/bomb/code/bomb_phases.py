@@ -196,6 +196,12 @@ class Keypad(PhaseThread):
         # the default value is an empty string
         self._value = ""
 
+        # keypad
+        keypad_cols = [DigitalInOut(i) for i in (board.D10, board.D9, board.D11)]
+        keypad_rows = [DigitalInOut(i) for i in (board.D5, board.D6, board.D13, board.D19)]
+        keypad_keys = ((1, 2, 3), (4, 5, 6), (7, 8, 9), ("*", 0, "#"))
+        matrix_keypad = Matrix_Keypad(keypad_rows, keypad_cols, keypad_keys)
+
     # runs the thread
     def run(self):
         self._running = True
@@ -232,6 +238,14 @@ class Wires(PhaseThread):
     def __init__(self, component, target, name="Wires"):
         super().__init__(name, component, target)
 
+        # jumper wires
+        wire_pins = [DigitalInOut(i) for i in (board.D14, board.D15, board.D18, board.D23, board.D24)]
+        for pin in wire_pins:
+            pin.direction = Direction.INPUT
+            pin.pull = Pull.DOWN
+        wire = Wires(wire_pins)
+
+
     # runs the thread
     def run(self):
         # TODO
@@ -259,6 +273,16 @@ class Button(PhaseThread):
         self._color = color
         # we need to know about the timer (7-segment display) to be able to determine correct pushbutton releases in some cases
         self._timer = timer
+
+        # push button
+        button_input = DigitalInOut(board.D4)
+        button_RGB = [DigitalInOut(i) for i in (board.D17, board.D27, board.D22)]
+        button_input.direction = Direction.INPUT
+        button_input.pull = Pull.DOWN
+        for pin in button_RGB:
+            pin.direction = Direction.OUTPUT
+            pin.value = True
+
 
     # runs the thread
     def run(self):
@@ -357,27 +381,3 @@ class Toggles(PhaseThread):
         else:
             # TODO
             pass
-
-# keypad
-keypad_cols = [DigitalInOut(i) for i in (board.D10, board.D9, board.D11)]
-keypad_rows = [DigitalInOut(i) for i in (board.D5, board.D6, board.D13, board.D19)]
-keypad_keys = ((1, 2, 3), (4, 5, 6), (7, 8, 9), ("*", 0, "#"))
-matrix_keypad = Matrix_Keypad(keypad_rows, keypad_cols, keypad_keys)
-keypad = Keypad(matrix_keypad)
-
-# jumper wires
-wire_pins = [DigitalInOut(i) for i in (board.D14, board.D15, board.D18, board.D23, board.D24)]
-for pin in wire_pins:
-    pin.direction = Direction.INPUT
-    pin.pull = Pull.DOWN
-wire = Wires(wire_pins)
-
-# push button
-button_input = DigitalInOut(board.D4)
-button_RGB = [DigitalInOut(i) for i in (board.D17, board.D27, board.D22)]
-button_input.direction = Direction.INPUT
-button_input.pull = Pull.DOWN
-for pin in button_RGB:
-    pin.direction = Direction.OUTPUT
-    pin.value = True
-
