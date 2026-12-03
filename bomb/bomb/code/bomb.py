@@ -52,7 +52,7 @@ def setup_phases():
     gui.setButton(button)
     # setup the toggle switches thread
     toggles = Toggles(component_toggles, toggles_target)
-    new_toggle_image = PhotoImage(image=toggles.toggle_photo_path)
+    new_toggle_image = PhotoImage(file=toggles.toggle_photo_path)
     gui.switch_image_label.config(image=new_toggle_image)
     gui.switch_image_label.image = new_toggle_image
 
