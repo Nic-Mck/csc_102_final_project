@@ -225,8 +225,6 @@ class Timer(PhaseThread):
 
         return "".join(result)
 
-            return "".join(result)
-
 
     def passphrase_to_target(passphrase: str) -> str:
         return "".join(KEYPAD_MAP[c] for c in passphrase.upper() if c in KEYPAD_MAP)
@@ -250,8 +248,6 @@ class Keypad(PhaseThread):
         keypad_rows = [DigitalInOut(i) for i in (board.D5, board.D6, board.D13, board.D19)]
         keypad_keys = ((1, 2, 3), (4, 5, 6), (7, 8, 9), ("*", 0, "#"))
         self._keypad = Matrix_Keypad(keypad_rows, keypad_cols, keypad_keys)
-
-
 
     # runs the thread
     def run(self):
