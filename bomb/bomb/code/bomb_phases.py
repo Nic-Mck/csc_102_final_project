@@ -294,7 +294,7 @@ class Wires(PhaseThread):
         for pin in wire_pins:
             pin.direction = Direction.INPUT
             pin.pull = Pull.DOWN
-        wire = Wires(wire_pins)
+        #wire = Wires(wire_pins)
 
 
     # runs the thread
