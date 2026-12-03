@@ -71,6 +71,9 @@ class Lcd(Frame):
             self._bquit = tkinter.Button(self, bg="red", fg="white", font=("Courier New", 18), text="Quit", anchor=CENTER, command=self.quit)
             self._bquit.grid(row=6, column=2, pady=40)
 
+        switch_image : PhotoImage(file=None)
+        switch_image_label = Label(self, image=switch_image).grid(row=1, column=2, sticky=W)
+
     # lets us pause/unpause the timer (7-segment display)
     def setTimer(self, timer):
         self._timer = timer
@@ -405,7 +408,7 @@ class Toggles(PhaseThread):
         self._running = True
         while (self._running):
             # get the toggle switch value
-            self._value = "".join([str(int(pin.value)) for pin in self._pins])
+            self._value = "".join([str(int(pin.value)) for pin in self.toggle_pins])
 
             if self._value == self.combination : 
                 self._running = False
@@ -421,5 +424,4 @@ class Toggles(PhaseThread):
         if (self._defused):
             return "DEFUSED"
         else:
-            # TODO
-            pass
+            return str(pin.direction for pin in self.toggle_pins)
