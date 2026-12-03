@@ -193,7 +193,7 @@ class Timer(PhaseThread):
         return f"{self._min}:{self._sec}"
 
     KEYPAD_MAP = {
-        "A": "2", "B": "3", "C": "2",
+        "A": "2", "B": "2", "C": "2",
         "D": "3", "E": "3", "F": "3",
         "G": "4", "H": "4", "I": "4",
         "J": "5", "K": "5", "L": "5",
@@ -219,7 +219,7 @@ class Timer(PhaseThread):
                 result.append(chr(ord("A") + idx))
             else:
                 result.append(char)
-            return "".join(ressult)
+        return "".join(result)
 
     def passphrase_to_target(passphrase: str) -> str:
         return "".join(KEYPAD_MAP[c] for c in passphrase.upper() if c in KEYPAD_MAP)
@@ -227,14 +227,14 @@ class Timer(PhaseThread):
 
 # the keypad phase
 class Keypad(PhaseThread):
-    def __init__(self, component, target, name="Keypad"):
+    def __init__(self, component, target=None, shift=None, name="Keypad"):
         keyword = random.choice(list(KEYWORD_TO_PASSPHRASE.keys()))
         self.shift = shift if shift is not None else random.randint(1, 25)
         self.encrypted_keyword = caesar_encrypt(keyword, self.shift)
         self.passphrase = KEYWORD_TO_PASSPHRASE[keyword]
 
         computed_target = target if target is not None else passphrase_to_target(self.passphrase)
-        super().__init__(name, component, target)
+        super().__init__(name, component, computed_target)
         # the default value is an empty string
         self._value = ""
 
@@ -250,26 +250,28 @@ class Keypad(PhaseThread):
     def run(self):
         self._running = True
         while (self._running):
-            pressed
-            # process keys when keypad key(s) are pressed
-            if (self._component.pressed_keys):
-                # debounce
-                while (self._component.pressed_keys):
+            # process keys when keypad keys are pressed
+            if self._keypad.pressed_keys:
+                key = ""
+                #debounce
+                while self._keypad.pressed_keys:
                     try:
-                        # just grab the first key pressed if more than one were pressed
-                        key = self._component.pressed_keys[0]
-                    except:
+                        # just grab first key pressed if more than one were pressed
+                        key = self._keypad.pressed_keys[0]
+                    except Exception:
                         key = ""
                     sleep(0.1)
                 # log the key
                 self._value += str(key)
-                # the combination is correct -> phase defused
-                if (self._value == self._target):
+                # the combination is correct, the phase is defused
+                if self._value == self._target:
                     self._defused = True
-                # the combination is incorrect -> phase failed (strike)
+                # the combination is incorrect, the phase failed, strike
                 elif (self._value != self._target[0:len(self._value)]):
                     self._failed = True
+                    self._value = ""
             sleep(0.1)
+
 
     # returns the keypad combination as a string
     def __str__(self):
