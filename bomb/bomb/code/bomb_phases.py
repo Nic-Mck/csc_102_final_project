@@ -418,6 +418,7 @@ class Toggles(PhaseThread):
             # get the toggle switch value
             self._value = "".join([str(int(pin.value)) for pin in self.toggle_pins])
 
+            print(self._value)
             if self._value == self.combination : 
                 self._running = False
                 self._defused = True 
