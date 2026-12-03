@@ -56,6 +56,7 @@ def setup_phases():
     gui.switch_image_label.config(image=new_toggle_image)
     gui.switch_image_label.image = new_toggle_image
 
+    print(toggles.combination)
 
     # start the phase threads
     timer.start()
