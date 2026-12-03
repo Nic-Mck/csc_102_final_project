@@ -73,7 +73,9 @@ class Lcd(Frame):
             self._bquit.grid(row=6, column=2, pady=40)
 
         switch_image = PhotoImage(file="./cindy_lou_who.png")
-        switch_image_label = Label(self, image=switch_image).grid(row=1, column=2, sticky=W)
+        switch_image_label = Label(self, image=switch_image)
+        switch_image_label.image = switch_image
+        switch_image_label.grid(row=1, column=2, sticky=W)
 
     # lets us pause/unpause the timer (7-segment display)
     def setTimer(self, timer):
