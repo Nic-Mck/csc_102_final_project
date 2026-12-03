@@ -13,6 +13,7 @@ from tkinter import *
 import tkinter
 from threading import Thread
 from time import sleep
+import random as random
 from random import randint
 import board
 from digitalio import DigitalInOut, Direction, Pull
@@ -392,16 +393,16 @@ class Toggles(PhaseThread):
         match self.choice : 
             case 0 : 
                 self.combination = self.photos["Grinch"]
-                self.toggle_photo_path = "bomb/bomb/code/the_grinch.png"
+                self.toggle_photo_path = "./the_grinch.png"
             case 1 : 
                 self.combination = self.photos["Cindy"]
-                self.toggle_photo_path = "bomb/bomb/code/cindy_lou_who.png"
+                self.toggle_photo_path = "./cindy_lou_who.png"
             case 2 : 
                 self.combination = self.photos["Max"]
-                self.toggle_photo_path = "bomb/bomb/code/max.png"
+                self.toggle_photo_path = "./max.png"
             case 3 :
                 self.combination = self.photos["Sleigh"]
-                self.toggle_photo_path = "bomb/bomb/code/sleigh.png" 
+                self.toggle_photo_path = "./sleigh.png" 
 
     # runs the thread
     def run(self):
