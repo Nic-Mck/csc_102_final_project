@@ -52,7 +52,8 @@ def setup_phases():
     gui.setButton(button)
     # setup the toggle switches thread
     toggles = Toggles(component_toggles, toggles_target)
-    gui.switch_image = Image(image=toggles.toggle_photo_path)
+    gui.switch_image_label.config(image=Image(image=toggles.toggle_photo_path))
+
 
     # start the phase threads
     timer.start()
