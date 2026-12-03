@@ -71,6 +71,9 @@ class Lcd(Frame):
             self._bquit = tkinter.Button(self, bg="red", fg="white", font=("Courier New", 18), text="Quit", anchor=CENTER, command=self.quit)
             self._bquit.grid(row=6, column=2, pady=40)
 
+        switch_image : PhotoImage(file=None)
+        switch_image_label = Label(self, image=switch_image).grid(row=1, column=2, sticky=W)
+
     # lets us pause/unpause the timer (7-segment display)
     def setTimer(self, timer):
         self._timer = timer
