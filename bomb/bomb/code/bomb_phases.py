@@ -248,8 +248,6 @@ class Keypad(PhaseThread):
         keypad_keys = ((1, 2, 3), (4, 5, 6), (7, 8, 9), ("*", 0, "#"))
         self._keypad = Matrix_Keypad(keypad_rows, keypad_cols, keypad_keys)
 
-
-
     # runs the thread
     def run(self):
         self._running = True
