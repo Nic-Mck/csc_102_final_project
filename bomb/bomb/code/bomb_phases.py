@@ -192,9 +192,48 @@ class Timer(PhaseThread):
     def __str__(self):
         return f"{self._min}:{self._sec}"
 
+    KEYPAD_MAP = {
+        "A": "2", "B": "3", "C": "2",
+        "D": "3", "E": "3", "F": "3",
+        "G": "4", "H": "4", "I": "4",
+        "J": "5", "K": "5", "L": "5",
+        "M": "6", "N": "6", "O": "6",
+        "P": "7", "Q": "7", "R": "7", "S": "7",
+        "T": "8", "U": "8", "V": "8",
+        "W": "9", "X": "9", "Y": "9", "Z": "9"
+    }
+
+    KEYWORD_TO_PASSPHRASE = {
+        "HATRED": "PULSE",
+        "MAX": "DARTS",
+        "CINDY": "GIFTS",
+        "HEART": "STORM",
+        "SLEIGH": "TRACK",
+    }
+
+    def caesar_encrypt(plaintext: str, shift: int) -> str:
+        result = []
+        for char in plaintext.upper():
+            if "A" <= char <= "Z":
+                idx = (ord(char) - ord("A") + shift) % 26
+                result.append(chr(ord("A") + idx))
+            else:
+                result.append(char)
+            return "".join(ressult)
+
+    def passphrase_to_target(passphrase: str) -> str:
+        return "".join(KEYPAD_MAP[c] for c in passphrase.upper() if c in KEYPAD_MAP)
+
+
 # the keypad phase
 class Keypad(PhaseThread):
     def __init__(self, component, target, name="Keypad"):
+        keyword = random.choice(list(KEYWORD_TO_PASSPHRASE.keys()))
+        self.shift = shift if shift is not None else random.randint(1, 25)
+        self.encrypted_keyword = caesar_encrypt(keyword, self.shift)
+        self.passphrase = KEYWORD_TO_PASSPHRASE[keyword]
+
+        computed_target = target if target is not None else passphrase_to_target(self.passphrase)
         super().__init__(name, component, target)
         # the default value is an empty string
         self._value = ""
@@ -203,12 +242,15 @@ class Keypad(PhaseThread):
         keypad_cols = [DigitalInOut(i) for i in (board.D10, board.D9, board.D11)]
         keypad_rows = [DigitalInOut(i) for i in (board.D5, board.D6, board.D13, board.D19)]
         keypad_keys = ((1, 2, 3), (4, 5, 6), (7, 8, 9), ("*", 0, "#"))
-        matrix_keypad = Matrix_Keypad(keypad_rows, keypad_cols, keypad_keys)
+        self._keypad = Matrix_Keypad(keypad_rows, keypad_cols, keypad_keys)
+
+
 
     # runs the thread
     def run(self):
         self._running = True
         while (self._running):
+            pressed
             # process keys when keypad key(s) are pressed
             if (self._component.pressed_keys):
                 # debounce
