@@ -227,8 +227,10 @@ def caesar_encrypt(plaintext: str, shift: int) -> str:
     return "".join(result)
 
 
+
 def passphrase_to_target(passphrase: str) -> str:
     return "".join(KEYPAD_MAP[c] for c in passphrase.upper() if c in KEYPAD_MAP)
+
 
 
 # the keypad phase
@@ -430,4 +432,4 @@ class Toggles(PhaseThread):
         if (self._defused):
             return "DEFUSED"
         else:
-            return str(pin.direction for pin in self.toggle_pins)
+            return "".join([str(int(pin.value)) for pin in self.toggle_pins])
