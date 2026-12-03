@@ -231,8 +231,6 @@ def caesar_encrypt(plaintext: str, shift: int) -> str:
 def passphrase_to_target(passphrase: str) -> str:
     return "".join(KEYPAD_MAP[c] for c in passphrase.upper() if c in KEYPAD_MAP)
 
-
-
 # the keypad phase
 class Keypad(PhaseThread):
     def __init__(self, component, target=None, shift=None, name="Keypad"):
