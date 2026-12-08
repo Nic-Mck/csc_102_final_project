@@ -126,6 +126,7 @@ def check_phases():
         gui._ltoggles["text"] = f"Toggles: {toggles}"
         # the phase is defused -> stop the thread
         if (toggles._defused):
+            print("Bye bye santa")
             gui.switch_image_label.destroy
             toggles._running = False
             active_phases -= 1
