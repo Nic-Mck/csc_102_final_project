@@ -227,7 +227,6 @@ def caesar_encrypt(plaintext: str, shift: int) -> str:
     return "".join(result)
 
 
-
 def passphrase_to_target(passphrase: str) -> str:
     return "".join(KEYPAD_MAP[c] for c in passphrase.upper() if c in KEYPAD_MAP)
 
