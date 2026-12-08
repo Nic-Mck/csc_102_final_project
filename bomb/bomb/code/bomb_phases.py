@@ -233,10 +233,10 @@ def passphrase_to_target(passphrase: str) -> str:
 
 # the keypad phase
 class Keypad(PhaseThread):
-    def __init__(self, component, target=None, shift=None, name="Keypad"):
+    def __init__(self, component, target=None, shift=None, cipher_keyword=None, name="Keypad"):
         keyword = random.choice(list(KEYWORD_TO_PASSPHRASE.keys()))
         self.shift = shift if shift is not None else random.randint(1, 25)
-        self.encrypted_keyword = caesar_encrypt(keyword, self.shift)
+        self.encrypted_keyword = cipher_keyword if cipher_keyword is not None else caesar_encrypt(keyword, self.shift)
         self.passphrase = KEYWORD_TO_PASSPHRASE[keyword]
 
         computed_target = target if target is not None else passphrase_to_target(self.passphrase)

@@ -43,7 +43,7 @@ def setup_phases():
     # bind the 7-segment display to the LCD GUI so that it can be paused/unpaused from the GUI
     gui.setTimer(timer)
     # setup the keypad thread
-    keypad = Keypad(component_keypad, keypad_target, shift=rot)
+    keypad = Keypad(component_keypad, keypad_target, shift=rot, cipher_keyword=cipher_keyword)
     # setup the jumper wires thread
     wires = Wires(component_wires, wires_target)
     # setup the pushbutton thread
