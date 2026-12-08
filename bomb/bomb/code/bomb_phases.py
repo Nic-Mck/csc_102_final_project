@@ -235,7 +235,7 @@ def passphrase_to_target(passphrase: str) -> str:
 # the keypad phase
 class Keypad(PhaseThread):
     def __init__(self, component, target=None, shift=None, name="Keypad"):
-        keyword = random.choice(list(KEYWORD_TO_PASSPHRASE.keys()))
+        self.keyword = random.choice(list(KEYWORD_TO_PASSPHRASE.keys()))
         self.shift = shift if shift is not None else random.randint(1, 25)
         self.encrypted_keyword = caesar_encrypt(keyword, self.shift)
         self.passphrase = KEYWORD_TO_PASSPHRASE[keyword]
@@ -255,15 +255,12 @@ class Keypad(PhaseThread):
     def run(self):
         self._running = True
         while (self._running):
-            print(f'Current Value: {self._value}')
             # process keys when keypad keys are pressed
             if self._keypad.pressed_keys:
                 key = self._keypad.pressed_keys[0]
-                print(key)
 
                 # log the key
                 self._value += str(key)
-                print(f"Cur Val in loop : {str(key)}")
                 # the combination is correct, the phase is defused
                 if self._value == self._target:
                     self._defused = True
