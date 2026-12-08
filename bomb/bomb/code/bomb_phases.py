@@ -259,6 +259,7 @@ class Keypad(PhaseThread):
             # process keys when keypad keys are pressed
             if self._keypad.pressed_keys:
                 key = self._keypad.pressed_keys[0]
+                print(key)
 
                 # log the key
                 self._value += str(key)
