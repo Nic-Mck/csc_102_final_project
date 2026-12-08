@@ -18,6 +18,8 @@ from random import randint
 import board
 from digitalio import DigitalInOut, Direction, Pull
 from adafruit_matrixkeypad import Matrix_Keypad
+
+from PIL import Image, ImageTk
 #########
 # classes
 #########
@@ -324,6 +326,8 @@ class Button(PhaseThread):
         self._color = color
         # we need to know about the timer (7-segment display) to be able to determine correct pushbutton releases in some cases
         self._timer = timer
+        # The value that the button must be released on 
+        self._target = 7
 
         # push button
         button_input = DigitalInOut(board.D4)
@@ -376,7 +380,7 @@ class Toggles(PhaseThread):
         super().__init__(name, component, target)
 
         self.check_frequency : float = 0.5
-        self.toggle_photo_path : str | None = None 
+        self._image = None 
 
         self.toggle_pins = [DigitalInOut(i) for i in (board.D12, board.D16, board.D20, board.D21)]
 
@@ -398,16 +402,25 @@ class Toggles(PhaseThread):
         match self.choice : 
             case 0 : 
                 self.combination = self.photos["Grinch"]
-                self.toggle_photo_path = "./the_grinch.png"
+                og = Image.open("./the_grinch.png")
+                shrunk_img = og.resize((200, 150), Image.Resampling.LANCZOS)
+                self._image = shrunk_img
+
             case 1 : 
                 self.combination = self.photos["Cindy"]
-                self.toggle_photo_path = "./cindy_lou_who.png"
+                og = Image.open("./cindy_lou_who.png")
+                shrunk_img = og.resize((200, 150), Image.Resampling.LANCZOS)
+                self._image = shrunk_img
             case 2 : 
                 self.combination = self.photos["Max"]
-                self.toggle_photo_path = "./max.png"
+                og = Image.open("./max.png")
+                shrunk_img = og.resize((200, 150), Image.Resampling.LANCZOS)
+                self._image = shrunk_img
             case 3 :
                 self.combination = self.photos["Sleigh"]
-                self.toggle_photo_path = "./sleigh.png" 
+                og = Image.open("./sleigh.png")
+                shrunk_img = og.resize((200, 150), Image.Resampling.LANCZOS)
+                self._image = shrunk_img
 
     # runs the thread
     def run(self):
@@ -420,6 +433,7 @@ class Toggles(PhaseThread):
             if self._value == self.combination : 
                 self._running = False
                 self._defused = True 
+                print("Toggles defused")
 
             sleep(self.check_frequency)
 
