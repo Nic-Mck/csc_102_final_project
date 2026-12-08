@@ -270,7 +270,7 @@ class Keypad(PhaseThread):
                 # the combination is incorrect, the phase failed, strike
                 elif (self._value != self._target[0:len(self._value)]):
                     self._failed = True
-                    self._value = ""
+                    #self._value = ""
             sleep(0.1)
 
 
