@@ -19,7 +19,7 @@ import board
 from digitalio import DigitalInOut, Direction, Pull
 from adafruit_matrixkeypad import Matrix_Keypad
 
-from PIL import Image, ImageTk
+from PIL import Image
 #########
 # classes
 #########
