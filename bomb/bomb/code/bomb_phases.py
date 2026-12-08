@@ -258,6 +258,13 @@ class Keypad(PhaseThread):
             if self._keypad.pressed_keys:
                 key = self._keypad.pressed_keys[0]
 
+                # Wait for key release
+                while self._keypad.pressed_keys:
+                    sleep(0.05)
+
+                # Debounce delay
+                sleep(0.05)
+                
                 # log the key
                 self._value += str(key)
                 # the combination is correct, the phase is defused
