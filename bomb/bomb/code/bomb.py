@@ -43,7 +43,7 @@ def setup_phases():
     # bind the 7-segment display to the LCD GUI so that it can be paused/unpaused from the GUI
     gui.setTimer(timer)
     # setup the keypad thread
-    keypad = Keypad(component_keypad, keypad_target, shift=rot)
+    keypad = Keypad(component_keypad, keypad_target, shift=rot, cipher_keyword=cipher_keyword)
     # setup the jumper wires thread
     wires = Wires(component_wires, wires_target)
     # setup the pushbutton thread
@@ -83,7 +83,7 @@ def check_phases():
     # check the keypad
     if (keypad._running):
         # update the GUI
-        gui._lkeypad["text"] = f"Combination: {keypad}"
+        gui._lkeypad["text"] = f"Word: {keypad.encrypted_keyword} (shift {keypad.shift}) | {keypad}"
         # the phase is defused -> stop the thread
         if (keypad._defused):
             keypad._running = False
