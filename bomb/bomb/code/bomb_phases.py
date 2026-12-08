@@ -283,7 +283,70 @@ class Keypad(PhaseThread):
             return "DEFUSED"
         else:
             return self._value
+"""# wire cipher: (off digit, on digit)
+WIRE_CIPHER = {
+    "Black":  ("2", "7"),
+    "White":  ("3", "9"),
+    "Gray":   ("4", "1"),
+    "Purple": ("8", "0"),
+    "Blue":   ("6", "5"),
+}
+# the order of the wires on the pins (D14, D15, D18, D23, D24)
+WIRE_COLORS = ["Black", "White", "Gray", "Purple", "Blue"]
 
+# the jumper wires phase
+class Wires(PhaseThread):
+    def __init__(self, component, target=None, name="Wires"):
+        # generate the random five digit number
+        # one digit is picked from each wire's pair, so the number always decodes to exactly one instruction per wire
+        self.code = ""
+        computed_target = ""
+        while True:
+            self.code = "".join(random.choice(WIRE_CIPHER[color]) for color in WIRE_COLORS)
+            # decode the number through the cipher: off digit -> "0" (pull), on digit -> "1" (keep in)
+            computed_target = "".join("1" if digit == WIRE_CIPHER[color][1] else "0"
+                                      for digit, color in zip(self.code, WIRE_COLORS))
+            # re-roll if every wire is "on" (the phase would start already defused)
+            if ("0" in computed_target):
+                break
+
+        # NOTE: wires_target from bomb_configs is ignored; the target comes from the code instead
+        super().__init__(name, component, computed_target)
+
+        # the current state of the wires (e.g., "11011")
+        self._value = ""
+        # the previous state (used to detect a wire being pulled)
+        self._prev = None
+
+    # runs the thread
+    def run(self):
+        self._running = True
+        while (self._running):
+            # read the wires: 1 = connected (on), 0 = pulled (off)
+            self._value = "".join([str(int(pin.value)) for pin in self._component])
+
+            # a wire that was just pulled, but should have stayed connected -> strike
+            # (bomb.py's check_phases() takes the strike and resets _failed)
+            if (self._prev is not None):
+                for i in range(len(self._value)):
+                    if (self._prev[i] == "1" and self._value[i] == "0" and self._target[i] == "1"):
+                        self._failed = True
+
+            # the wires match the target, the phase is defused
+            # (don't set _running = False here; check_phases() does that and counts the phase as done)
+            if (self._value == self._target):
+                self._defused = True
+
+            self._prev = self._value
+            sleep(0.1)
+
+    # returns the jumper wires state as a string
+    def __str__(self):
+        if (self._defused):
+            return "DEFUSED"
+        else:
+            # shows on the LCD as "Wires: Code 73185"
+            return f"Code {self.code}"""""
 # the jumper wires phase
 class Wires(PhaseThread):
     def __init__(self, component, target, name="Wires"):
