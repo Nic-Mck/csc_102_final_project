@@ -283,7 +283,7 @@ class Keypad(PhaseThread):
             return "DEFUSED"
         else:
             return self._value
-"""# wire cipher: (off digit, on digit)
+# wire cipher: (off digit, on digit)
 WIRE_CIPHER = {
     "Black":  ("2", "7"),
     "White":  ("3", "9"),
@@ -346,32 +346,7 @@ class Wires(PhaseThread):
             return "DEFUSED"
         else:
             # shows on the LCD as "Wires: Code 73185"
-            return f"Code {self.code}"""""
-# the jumper wires phase
-class Wires(PhaseThread):
-    def __init__(self, component, target, name="Wires"):
-        super().__init__(name, component, target)
-
-        # jumper wires
-        wire_pins = [DigitalInOut(i) for i in (board.D14, board.D15, board.D18, board.D23, board.D24)]
-        for pin in wire_pins:
-            pin.direction = Direction.INPUT
-            pin.pull = Pull.DOWN
-        #wire = Wires(wire_pins)
-
-
-    # runs the thread
-    def run(self):
-        # TODO
-        pass
-
-    # returns the jumper wires state as a string
-    def __str__(self):
-        if (self._defused):
-            return "DEFUSED"
-        else:
-            # TODO
-            pass
+            return f"Code {self.code}
 
 # the pushbutton phase
 class Button(PhaseThread):
