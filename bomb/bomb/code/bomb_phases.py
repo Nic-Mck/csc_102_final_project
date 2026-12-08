@@ -264,7 +264,7 @@ class Keypad(PhaseThread):
 
                 # Debounce delay
                 sleep(0.05)
-                
+
                 # log the key
                 self._value += str(key)
                 # the combination is correct, the phase is defused
@@ -346,7 +346,7 @@ class Wires(PhaseThread):
             return "DEFUSED"
         else:
             # shows on the LCD as "Wires: Code 73185"
-            return f"Code {self.code}
+            return f"Code {self.code}"
 
 # the pushbutton phase
 class Button(PhaseThread):
