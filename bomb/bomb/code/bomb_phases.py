@@ -19,7 +19,6 @@ import board
 from digitalio import DigitalInOut, Direction, Pull
 from adafruit_matrixkeypad import Matrix_Keypad
 
-from PIL import Image
 #########
 # classes
 #########
@@ -229,15 +228,16 @@ def caesar_encrypt(plaintext: str, shift: int) -> str:
     return "".join(result)
 
 
+
 def passphrase_to_target(passphrase: str) -> str:
     return "".join(KEYPAD_MAP[c] for c in passphrase.upper() if c in KEYPAD_MAP)
 
 # the keypad phase
 class Keypad(PhaseThread):
-    def __init__(self, component, target=None, shift=None, cipher_keyword=None, name="Keypad"):
+    def __init__(self, component, target=None, shift=None, name="Keypad"):
         keyword = random.choice(list(KEYWORD_TO_PASSPHRASE.keys()))
         self.shift = shift if shift is not None else random.randint(1, 25)
-        self.encrypted_keyword = cipher_keyword if cipher_keyword is not None else caesar_encrypt(keyword, self.shift)
+        self.encrypted_keyword = caesar_encrypt(keyword, self.shift)
         self.passphrase = KEYWORD_TO_PASSPHRASE[keyword]
 
         computed_target = target if target is not None else passphrase_to_target(self.passphrase)
@@ -379,7 +379,7 @@ class Toggles(PhaseThread):
         super().__init__(name, component, target)
 
         self.check_frequency : float = 0.5
-        self._image = None 
+        self.toggle_photo_path : str | None = None 
 
         self.toggle_pins = [DigitalInOut(i) for i in (board.D12, board.D16, board.D20, board.D21)]
 
@@ -401,25 +401,16 @@ class Toggles(PhaseThread):
         match self.choice : 
             case 0 : 
                 self.combination = self.photos["Grinch"]
-                og = Image.open("./the_grinch.png")
-                shrunk_img = og.resize((200, 150), Image.Resampling.LANCZOS)
-                self._image = shrunk_img
-
+                self.toggle_photo_path = "./the_grinch.png"
             case 1 : 
                 self.combination = self.photos["Cindy"]
-                og = Image.open("./cindy_lou_who.png")
-                shrunk_img = og.resize((200, 150), Image.Resampling.LANCZOS)
-                self._image = shrunk_img
+                self.toggle_photo_path = "./cindy_lou_who.png"
             case 2 : 
                 self.combination = self.photos["Max"]
-                og = Image.open("./max.png")
-                shrunk_img = og.resize((200, 150), Image.Resampling.LANCZOS)
-                self._image = shrunk_img
+                self.toggle_photo_path = "./max.png"
             case 3 :
                 self.combination = self.photos["Sleigh"]
-                og = Image.open("./sleigh.png")
-                shrunk_img = og.resize((200, 150), Image.Resampling.LANCZOS)
-                self._image = shrunk_img
+                self.toggle_photo_path = "./sleigh.png" 
 
     # runs the thread
     def run(self):
