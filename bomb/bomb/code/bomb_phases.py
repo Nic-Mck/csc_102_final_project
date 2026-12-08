@@ -161,7 +161,7 @@ class Timer(PhaseThread):
         # initialize the timer's minutes/seconds representation
         self._min = ""
         self._sec = ""
-        # by default, each tick is 1 second
+        # by default, each tick is 1 second 
         self._interval = 1
 
     # runs the thread
