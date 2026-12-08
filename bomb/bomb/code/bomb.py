@@ -127,7 +127,8 @@ def check_phases():
         # the phase is defused -> stop the thread
         if (toggles._defused):
             print("Bye bye santa")
-            gui.switch_image_label.destroy
+            gui.switch_image_label.config(image="")
+            gui.switch_image_label.image = None
             toggles._running = False
             active_phases -= 1
         # the phase has failed -> strike
