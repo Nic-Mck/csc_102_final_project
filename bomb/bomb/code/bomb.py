@@ -50,13 +50,13 @@ def setup_phases():
     button = Button(component_button_state, component_button_RGB, button_target, button_color, timer)
     # bind the pushbutton to the LCD GUI so that its LED can be turned off when we quit
     gui.setButton(button)
+    
     # setup the toggle switches thread
     toggles = Toggles(component_toggles, toggles_target)
-    new_toggle_image = PhotoImage(file=toggles.toggle_photo_path).subsample(2,2)
+    new_toggle_image = PhotoImage(file=toggles.toggle_photo_path).subsample(4,4)
     gui.switch_image_label.config(image=new_toggle_image)
     gui.switch_image_label.image = new_toggle_image
 
-    print(toggles.combination)
 
     # start the phase threads
     timer.start()
@@ -126,6 +126,8 @@ def check_phases():
         gui._ltoggles["text"] = f"Toggles: {toggles}"
         # the phase is defused -> stop the thread
         if (toggles._defused):
+            print("Bye bye santa")
+            gui.switch_image_label.destroy
             toggles._running = False
             active_phases -= 1
         # the phase has failed -> strike

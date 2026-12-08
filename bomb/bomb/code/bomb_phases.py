@@ -419,15 +419,11 @@ class Toggles(PhaseThread):
             # get the toggle switch value
             self._value = "".join([str(int(pin.value)) for pin in self.toggle_pins])
 
-            print(self._value)
             if self._value == self.combination : 
-                self._running = False
                 self._defused = True 
                 print("Toggles defused")
 
             sleep(self.check_frequency)
-
-        self._running = False
 
 
     # returns the toggle switches state as a string
