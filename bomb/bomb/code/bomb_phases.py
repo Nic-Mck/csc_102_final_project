@@ -220,8 +220,7 @@ def caesar_encrypt(plaintext: str, shift: int) -> str:
     result = []
     for char in plaintext.upper():
         if "A" <= char <= "Z":
-            idx = chr((ord(char) - ord("A") + rot) % 26 + ord("A"))
-            result.append(chr(ord("A") + idx))
+            result.append(chr((ord(char) - ord("A") + rot) % 26 + ord("A")))
         else:
             result.append(char)
 
