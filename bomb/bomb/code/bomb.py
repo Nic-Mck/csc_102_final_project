@@ -8,7 +8,6 @@
 from bomb_configs import *
 # import the phases
 from bomb_phases import *
-from PIL import ImageTk
 
 ###########
 # functions
@@ -44,7 +43,7 @@ def setup_phases():
     # bind the 7-segment display to the LCD GUI so that it can be paused/unpaused from the GUI
     gui.setTimer(timer)
     # setup the keypad thread
-    keypad = Keypad(component_keypad, keypad_target, shift=rot, cipher_keyword=cipher_keyword)
+    keypad = Keypad(component_keypad, keypad_target, shift=rot)
     # setup the jumper wires thread
     wires = Wires(component_wires, wires_target)
     # setup the pushbutton thread
@@ -53,7 +52,7 @@ def setup_phases():
     gui.setButton(button)
     # setup the toggle switches thread
     toggles = Toggles(component_toggles, toggles_target)
-    new_toggle_image = ImageTk.PhotoImage(toggles._image)
+    new_toggle_image = PhotoImage(file=toggles.toggle_photo_path).subsample(2,2)
     gui.switch_image_label.config(image=new_toggle_image)
     gui.switch_image_label.image = new_toggle_image
 
