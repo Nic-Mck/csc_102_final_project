@@ -255,7 +255,7 @@ class Keypad(PhaseThread):
     def run(self):
         self._running = True
         while (self._running):
-            #print(self._value)
+            print(f'Current Value: {self._value}')
             # process keys when keypad keys are pressed
             if self._keypad.pressed_keys:
                 key = ""
