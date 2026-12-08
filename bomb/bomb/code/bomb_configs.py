@@ -39,12 +39,13 @@ if (RPi):
 #         -----------KEYPAD----------
 if (RPi):
     # the pins
-    keypad_cols = [DigitalInOut(i) for i in (board.D10, board.D9, board.D11)]
-    keypad_rows = [DigitalInOut(i) for i in (board.D5, board.D6, board.D13, board.D19)]
+    component_keypad = None
+    #keypad_cols = [DigitalInOut(i) for i in (board.D10, board.D9, board.D11)]
+    #keypad_rows = [DigitalInOut(i) for i in (board.D5, board.D6, board.D13, board.D19)]
     # the keys
-    keypad_keys = ((1, 2, 3), (4, 5, 6), (7, 8, 9), ("*", 0, "#"))
+    #keypad_keys = ((1, 2, 3), (4, 5, 6), (7, 8, 9), ("*", 0, "#"))
 
-    component_keypad = Matrix_Keypad(keypad_rows, keypad_cols, keypad_keys)
+    #component_keypad = Matrix_Keypad(keypad_rows, keypad_cols, keypad_keys)
 
 # jumper wires
 # 10 pins: 14, 15, 18, 23, 24, 3V3, 3V3, 3V3, 3V3, 3V3
@@ -125,54 +126,51 @@ def genKeypadCombination():
     # encrypts a keyword using a rotation cipher
     def encrypt(keyword, rot):
         cipher = ""
-
-        # encrypt each letter of the keyword using rot
-        for c in keyword:
-            cipher += chr((ord(c) - 65 + rot) % 26 + 65)
-
+        for c in keyword.upper():
+            if "A" <= c <= "Z":
+                cipher += chr((ord(c) - ord("A") + rot) % 26 + ord("A"))
+            else:
+                cipher += c
         return cipher
+
 
     # returns the keypad digits that correspond to the passphrase
     def digits(passphrase):
-        combination = ""
-        keys = [ None, None, "ABC", "DEF", "GHI", "JKL", "MNO", "PRS", "TUV", "WXY" ]
+        keypad_map = {
+            "A": "2", "B": "2", "C": "2",
+            "D": "3", "E": "3", "F": "3",
+            "G": "4", "H": "4", "I": "4",
+            "J": "5", "K": "5", "L": "5",
+            "M": "6", "N": "6", "O": "6",
+            "P": "7", "Q": "7", "R": "7", "S": "7",
+            "T": "8", "U": "8", "V": "8",
+            "W": "9", "X": "9", "Y": "9", "Z": "9"
+        }
+        return "".join(keypad_map[c] for c in passphrase.upper() if c in keypad_map)
 
-        # process each character of the keyword
-        for c in passphrase:
-            for i, k in enumerate(keys):
-                if (k and c in k):
-                    # map each character to its digit equivalent
-                    combination += str(i)
+    keywords = {
+        "HATRED": "PULSE",
+        "MAX": "DARTS",
+        "CINDY": "GIFTS",
+        "HEART": "STORM",
+        "SLEIGH": "TRACK",
+        }
 
-        return combination
-
-    # the list of keywords and matching passphrases
-    keywords = { "BANDIT": "RIVER",\
-                 "BUCKLE": "FADED",\
-                 "CANOPY": "FOXES",\
-                 "DEBATE": "THROW",\
-                 "FIERCE": "TRICK",\
-                 "GIFTED": "CYCLE",\
-                 "IMPACT": "STOLE",\
-                 "LONELY": "TOADY",\
-                 "MIGHTY": "ALOOF",\
-                 "NATURE": "CARVE",\
-                 "REBORN": "CLIMB",\
-                 "RECALL": "FEIGN",\
-                 "SYSTEM": "LEAVE",\
-                 "TAKING": "SPINY",\
-                 "WIDELY": "BOUND",\
-                 "ZAGGED": "YACHT" }
-    # the rotation cipher key
     rot = randint(1, 25)
-
-    # pick a keyword and matching passphrase
     keyword, passphrase = choice(list(keywords.items()))
-    # encrypt the passphrase and get its combination
     cipher_keyword = encrypt(keyword, rot)
     combination = digits(passphrase)
 
     return keyword, cipher_keyword, rot, combination, passphrase
+
+        # process each character of the keyword
+        #for c in passphrase:
+            #for i, k in enumerate(keys):
+                #if (k and c in k):
+                    # map each character to its digit equivalent
+                    #combination += str(i)
+
+
 
 ###############################
 # generate the bomb's specifics
