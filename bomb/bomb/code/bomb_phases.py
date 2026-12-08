@@ -421,7 +421,6 @@ class Toggles(PhaseThread):
 
             print(self._value)
             if self._value == self.combination : 
-                self._running = False
                 self._defused = True 
                 print("Toggles defused")
 
