@@ -263,7 +263,7 @@ class Keypad(PhaseThread):
 
                 # log the key
                 self._value += str(key)
-
+                print(f"Cur Val in loop : {str(key)}")
                 # the combination is correct, the phase is defused
                 if self._value == self._target:
                     self._defused = True
