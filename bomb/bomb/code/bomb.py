@@ -83,7 +83,7 @@ def check_phases():
     # check the keypad
     if (keypad._running):
         # update the GUI
-        gui._lkeypad["text"] = f"Word: {keypad.keyword} (shift {keypad.shift}) | {keypad}"
+        gui._lkeypad["text"] = f"Word: {keypad.encrypted_keyword} (shift {keypad.shift}) | {keypad}"
         # the phase is defused -> stop the thread
         if (keypad._defused):
             keypad._running = False
