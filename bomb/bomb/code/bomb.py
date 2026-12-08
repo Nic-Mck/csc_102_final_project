@@ -8,6 +8,7 @@
 from bomb_configs import *
 # import the phases
 from bomb_phases import *
+from PIL import ImageTk
 
 ###########
 # functions
@@ -52,7 +53,7 @@ def setup_phases():
     gui.setButton(button)
     # setup the toggle switches thread
     toggles = Toggles(component_toggles, toggles_target)
-    new_toggle_image = PhotoImage(toggles._image)
+    new_toggle_image = ImageTk.PhotoImage(toggles._image)
     gui.switch_image_label.config(image=new_toggle_image)
     gui.switch_image_label.image = new_toggle_image
 
