@@ -258,18 +258,14 @@ class Keypad(PhaseThread):
             print(f'Current Value: {self._value}')
             # process keys when keypad keys are pressed
             if self._keypad.pressed_keys:
-                key = ""
+                key = self._keypad.pressed_keys[0]
                 #debounce
                 while self._keypad.pressed_keys:
-                    try:
-                        # just grab first key pressed if more than one were pressed
-                        key = self._keypad.pressed_keys[0]
-                        print(key)
-                    except Exception:
-                        key = ""
                     sleep(0.1)
+
                 # log the key
                 self._value += str(key)
+                
                 # the combination is correct, the phase is defused
                 if self._value == self._target:
                     self._defused = True
