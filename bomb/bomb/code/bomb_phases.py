@@ -373,7 +373,7 @@ class Button(PhaseThread):
         # we need to know about the timer (7-segment display) to be able to determine correct pushbutton releases in some cases
         self._timer = timer
         # The value that the button must be released on 
-        self._target = 7
+        self._target = '7'
 
         # push button
         button_input = DigitalInOut(board.D4)
