@@ -22,7 +22,7 @@ import pygame
 
 pygame.mixer.init()
 pygame.mixer.music.load("grinch.mp3")
-pygame.mixer.music.set_volume(0.4)
+pygame.mixer.music.set_volume(0.8)
 pygame.mixer.music.play(-1)
 
 
