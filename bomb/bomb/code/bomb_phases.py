@@ -108,15 +108,26 @@ class Lcd(Frame):
 
         self.switch_image_label.destroy()
 
-        self._presents_image = PhotoImage(file="./presents_go_bye_bye.png")
-        self._presents_label = Label(self, image=self._presents_image)
-        self._presents_label.image = self._presents_image
-        self._presents_label.grid(row=1,column=1, sticky=W)
+        # If they failed show the presents exploding
+        if not success : 
+            self._presents_image = PhotoImage(file="./presents_go_bye_bye.png")
+            self._presents_label = Label(self, image=self._presents_image)
+            self._presents_label.image = self._presents_image
+            self._presents_label.grid(row=1,column=1, sticky=W)
         
+            self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="The Grinch blew up your presents!", anchor=CENTER)
+            self.explanation_label.place(relx=0.2, rely=0.1)
+        else : 
+            self._success_image = PhotoImage(file='./grinch_heart_win.png')
+            self._success_label = Label(self,image=self._success_image)
+            self._success_label.image = self._success_image
+            self._success_label.grid(row=1, column=1, sticky=W)
+
+            self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="You saved christmas!", anchor=CENTER)
+            self.explanation_label.place(relx=0.2, rely=0.1)
 
         # reconfigure the GUI
-        self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="The Grinch blew up your presents!", anchor=CENTER)
-        self.explanation_label.place(relx=0.2, rely=0.1)
+        
         # the retry button
         self._bretry = tkinter.Button(self, bg="red", fg="white", font=("Courier New", 18), text="Retry", anchor=CENTER, command=self.retry)
         self._bretry.place(relx=0.25, rely=0.4)
