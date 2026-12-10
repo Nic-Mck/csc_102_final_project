@@ -21,8 +21,13 @@ from adafruit_matrixkeypad import Matrix_Keypad
 import pygame
 
 pygame.mixer.init()
+<<<<<<< HEAD
 pygame.mixer.music.load("grinch.mp3")
 pygame.mixer.music.set_volume(0.8)
+=======
+pygame.mixer.music.load("./grinch.mp3")
+pygame.mixer.music.set_volume(0.4)
+>>>>>>> a3334123fabd1ef03a328c8f250307852452d255
 pygame.mixer.music.play(-1)
 
 
@@ -128,7 +133,7 @@ class Lcd(Frame):
             self._success_image = PhotoImage(file='./grinch_heart_win.png')
             self._success_label = Label(self,image=self._success_image)
             self._success_label.image = self._success_image
-            self._success_label.grid.place(relx=0.3,rely=0.4)
+            self._success_label.place(relx=0.3,rely=0.4)
 
             self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="You saved christmas!", anchor=CENTER)
             self.explanation_label.place(relx=0.4, rely=0.1)
