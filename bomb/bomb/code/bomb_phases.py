@@ -495,9 +495,7 @@ class Toggles(PhaseThread):
             self._value = "".join([str(int(pin.value)) for pin in self.toggle_pins])
 
             for index, chr in enumerate(str(self._value)) : 
-                print(self.combination, chr, index)
                 if self.combination[index] == '0' and chr == '1' : 
-                    print("give a strike")
                     self._failed = True
 
             if self._value == self.combination : 
