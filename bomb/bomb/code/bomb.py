@@ -110,7 +110,7 @@ def check_phases():
     # check the button
     if (button._running):
         # update the GUI
-        gui._lbutton["text"] = f"Button: {button}"
+        gui._lbutton["text"] = f"Button: {button} Key: {int(button._target) - 4}"
         # the phase is defused -> stop the thread
         if (button._defused):
             button._running = False
