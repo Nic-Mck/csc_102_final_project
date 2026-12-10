@@ -113,13 +113,34 @@ class Lcd(Frame):
             self._bpause.destroy()
             self._bquit.destroy()
 
+        self.switch_image_label.destroy()
+
+        # If they failed show the presents exploding
+        if not success : 
+            self._presents_image = PhotoImage(file="./presents_go_bye_bye.png")
+            self._presents_label = Label(self, image=self._presents_image)
+            self._presents_label.image = self._presents_image
+            self._presents_label.place(relx=0.3,rely=0.4)
+        
+            self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="The Grinch blew up your presents!", anchor=CENTER)
+            self.explanation_label.place(relx=0.2, rely=0.1)
+        else : 
+            self._success_image = PhotoImage(file='./grinch_heart_win.png')
+            self._success_label = Label(self,image=self._success_image)
+            self._success_label.image = self._success_image
+            self._success_label.grid.place(relx=0.3,rely=0.4)
+
+            self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="You saved christmas!", anchor=CENTER)
+            self.explanation_label.place(relx=0.4, rely=0.1)
+
         # reconfigure the GUI
+        
         # the retry button
         self._bretry = tkinter.Button(self, bg="red", fg="white", font=("Courier New", 18), text="Retry", anchor=CENTER, command=self.retry)
-        self._bretry.grid(row=1, column=0, pady=40)
+        self._bretry.place(relx=0.25, rely=0.4)
         # the quit button
         self._bquit = tkinter.Button(self, bg="red", fg="white", font=("Courier New", 18), text="Quit", anchor=CENTER, command=self.quit)
-        self._bquit.grid(row=1, column=2, pady=40)
+        self._bquit.place(relx=0.65, rely=0.4)
 
     # re-attempts the bomb (after an explosion or a successful defusion)
     def retry(self):
@@ -370,7 +391,7 @@ class Button(PhaseThread):
         # we need to know about the timer (7-segment display) to be able to determine correct pushbutton releases in some cases
         self._timer = timer
         # The value that the button must be released on 
-        self._target = 7
+        self._target = '7'
 
         # push button
         button_input = DigitalInOut(board.D4)
@@ -403,7 +424,7 @@ class Button(PhaseThread):
                     # check the release parameters
                     # for R, nothing else is needed
                     # for G or B, a specific digit must be in the timer (sec) when released
-                    if (not self._target or self._target in self._timer._sec):
+                    if (not self._target or self._target in str(self._timer._sec)):
                         self._defused = True
                     else:
                         self._failed = True
