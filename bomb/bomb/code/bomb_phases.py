@@ -121,7 +121,7 @@ class Lcd(Frame):
             self._success_image = PhotoImage(file='./grinch_heart_win.png')
             self._success_label = Label(self,image=self._success_image)
             self._success_label.image = self._success_image
-            self._success_label.grid.place(relx=0.3,rely=0.4)
+            self._success_label.place(relx=0.3,rely=0.4)
 
             self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="You saved christmas!", anchor=CENTER)
             self.explanation_label.place(relx=0.4, rely=0.1)
