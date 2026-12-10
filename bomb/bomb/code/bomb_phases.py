@@ -490,7 +490,7 @@ class Toggles(PhaseThread):
             # get the toggle switch value
             self._value = "".join([str(int(pin.value)) for pin in self.toggle_pins])
 
-            for index, chr in enumerate(self._value) : 
+            for index, chr in enumerate(str(self._value)) : 
                 if str(self._target)[index] == 0 and chr == 1 : 
                     self._failed = True
 
