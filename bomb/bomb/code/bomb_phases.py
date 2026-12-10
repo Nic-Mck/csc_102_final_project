@@ -25,6 +25,9 @@ pygame.mixer.music.load("grinch.mp3")
 pygame.mixer.music.set_volume(0.8)
 pygame.mixer.music.play(-1)
 
+explosion_sound = pygame.mixer.Sound("explosion.mp3")
+explosion_sound.set_volume(0.8)
+
 
 #########
 # classes
@@ -101,6 +104,9 @@ class Lcd(Frame):
 
     # setup the conclusion GUI (explosion/defusion)
     def conclusion(self, success=False):
+        if not success:
+            pygame.mixer.music.stop()
+            explosion_sound.play()
         # destroy/clear widgets that are no longer needed
         self._lscroll["text"] = ""
         self._ltimer.destroy()
