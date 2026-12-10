@@ -113,7 +113,7 @@ class Lcd(Frame):
             self._presents_image = PhotoImage(file="./presents_go_bye_bye.png")
             self._presents_label = Label(self, image=self._presents_image)
             self._presents_label.image = self._presents_image
-            self._presents_label.place(relx=0.4,rely=0.4)
+            self._presents_label.place(relx=0.3,rely=0.4)
         
             self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="The Grinch blew up your presents!", anchor=CENTER)
             self.explanation_label.place(relx=0.2, rely=0.1)
@@ -121,7 +121,7 @@ class Lcd(Frame):
             self._success_image = PhotoImage(file='./grinch_heart_win.png')
             self._success_label = Label(self,image=self._success_image)
             self._success_label.image = self._success_image
-            self._success_label.grid.place(relx=0.4,rely=0.4)
+            self._success_label.grid.place(relx=0.3,rely=0.4)
 
             self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="You saved christmas!", anchor=CENTER)
             self.explanation_label.place(relx=0.4, rely=0.1)
