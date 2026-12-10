@@ -106,6 +106,12 @@ class Lcd(Frame):
             self._bpause.destroy()
             self._bquit.destroy()
 
+        self._presents_image = Image(file="./presents_go_bye_bye.png")
+        self._presents_label = Label(self, image=self._presents_image)
+        self._presents_label.image = self._presents_image
+        self._presents_label.grid(row=1,column=1, sticky=W)
+        
+
         # reconfigure the GUI
         # the retry button
         self._bretry = tkinter.Button(self, bg="red", fg="white", font=("Courier New", 18), text="Retry", anchor=CENTER, command=self.retry)
