@@ -484,6 +484,10 @@ class Toggles(PhaseThread):
             # get the toggle switch value
             self._value = "".join([str(int(pin.value)) for pin in self.toggle_pins])
 
+            for index, chr in enumerate(self._value) : 
+                if self._target[index] == 0 and chr == 1 : 
+                    self._failed = True
+
             if self._value == self.combination : 
                 self._defused = True 
                 print("Toggles defused")
