@@ -28,7 +28,7 @@ pygame.mixer.music.play(-1)
 explosion_sound = pygame.mixer.Sound("./explosion.mp3")
 explosion_sound.set_volume(0.8)
 
-win_sound = pygame.mixer.Sound("win.mp3")
+win_sound = pygame.mixer.Sound("./win.mp3")
 win_sound.set_volume(0.8)
 
 #########
