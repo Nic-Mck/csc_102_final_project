@@ -106,7 +106,9 @@ class Lcd(Frame):
             self._bpause.destroy()
             self._bquit.destroy()
 
-        self._presents_image = Image(file="./presents_go_bye_bye.png")
+        self.switch_image_label.destroy()
+
+        self._presents_image = PhotoImage(file="./presents_go_bye_bye.png")
         self._presents_label = Label(self, image=self._presents_image)
         self._presents_label.image = self._presents_image
         self._presents_label.grid(row=1,column=1, sticky=W)
@@ -402,7 +404,7 @@ class Button(PhaseThread):
                     # check the release parameters
                     # for R, nothing else is needed
                     # for G or B, a specific digit must be in the timer (sec) when released
-                    if (not self._target or self._target in self._timer._sec):
+                    if (not self._target or self._target in str(self._timer._sec)):
                         self._defused = True
                     else:
                         self._failed = True
