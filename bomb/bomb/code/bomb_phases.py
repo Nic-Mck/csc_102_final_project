@@ -21,11 +21,11 @@ from adafruit_matrixkeypad import Matrix_Keypad
 import pygame
 
 pygame.mixer.init()
-pygame.mixer.music.load("grinch.mp3")
+pygame.mixer.music.load("./grinch.mp3")
 pygame.mixer.music.set_volume(0.8)
 pygame.mixer.music.play(-1)
 
-explosion_sound = pygame.mixer.Sound("explosion.mp3")
+explosion_sound = pygame.mixer.Sound("./explosion.mp3")
 explosion_sound.set_volume(0.8)
 
 win_sound = pygame.mixer.Sound("win.mp3")
@@ -493,6 +493,11 @@ class Toggles(PhaseThread):
         while (self._running):
             # get the toggle switch value
             self._value = "".join([str(int(pin.value)) for pin in self.toggle_pins])
+
+            for index, chr in enumerate(str(self._value)) : 
+                print(self._value, self._target, index)
+                if str(self._target)[index] == 0 and chr == 1 : 
+                    self._failed = True
 
             if self._value == self.combination : 
                 self._defused = True 
