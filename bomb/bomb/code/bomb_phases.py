@@ -124,7 +124,7 @@ class Lcd(Frame):
             self._success_label.grid(row=1, column=1, sticky=W)
 
             self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="You saved christmas!", anchor=CENTER)
-            self.explanation_label.place(relx=0.2, rely=0.1)
+            self.explanation_label.place(relx=0.4, rely=0.1)
 
         # reconfigure the GUI
         
