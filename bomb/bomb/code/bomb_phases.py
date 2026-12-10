@@ -21,11 +21,11 @@ from adafruit_matrixkeypad import Matrix_Keypad
 import pygame
 
 pygame.mixer.init()
-pygame.mixer.music.load("grinch.mp3")
+pygame.mixer.music.load("./grinch.mp3")
 pygame.mixer.music.set_volume(0.8)
 pygame.mixer.music.play(-1)
 
-explosion_sound = pygame.mixer.Sound("explosion.mp3")
+explosion_sound = pygame.mixer.Sound("./explosion.mp3")
 explosion_sound.set_volume(0.8)
 
 
