@@ -18,6 +18,13 @@ from random import randint
 import board
 from digitalio import DigitalInOut, Direction, Pull
 from adafruit_matrixkeypad import Matrix_Keypad
+import pygame
+
+pygame.mixer.init()
+pygame.mixer.music.load("grinch.mp3")
+pygame.mixer.music.set_volume(0.4)
+pygame.mixer.music.play(-1)
+
 
 #########
 # classes
