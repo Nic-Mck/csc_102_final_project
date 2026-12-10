@@ -116,13 +116,13 @@ class Lcd(Frame):
 
         # reconfigure the GUI
         self.explanation_label = Label(self, bg=None, fg="White", font=("Courier New", 18), text="The Grinch blew up your presents!", anchor=CENTER)
-        self.explanation_label.place(relx=0.4, rely=0.1)
+        self.explanation_label.place(relx=0.2, rely=0.1)
         # the retry button
         self._bretry = tkinter.Button(self, bg="red", fg="white", font=("Courier New", 18), text="Retry", anchor=CENTER, command=self.retry)
         self._bretry.place(relx=0.25, rely=0.4)
         # the quit button
         self._bquit = tkinter.Button(self, bg="red", fg="white", font=("Courier New", 18), text="Quit", anchor=CENTER, command=self.quit)
-        self._bquit.place(relx=0.5, rely=0.4)
+        self._bquit.place(relx=0.65, rely=0.4)
 
     # re-attempts the bomb (after an explosion or a successful defusion)
     def retry(self):
