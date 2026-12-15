@@ -1,0 +1,2 @@
+[Manual] - https://spartansut-my.sharepoint.com/:w:/r/personal/cara_murphy_spartans_ut_edu/_layouts/15/doc2.aspx?sourcedoc=%7B00B3F909-9907-4B13-9F23-29F8103DAC38%7D&file=manual_template_1.docx&action=default&mobileredirect=true&wdPreviousSession=55a7d188-7a56-47de-8026-520f84852087&wdPreviousSessionSrc=AppHomeWeb
+[Slides] - https://docs.google.com/presentation/d/1YdjVyrNY0RaWLHCw1zEEFoyj_wAlY2oEZK6XZz8Ekdg/edit?slide=id.h3749e53c27fc65d9_0_20#slide=id.h3749e53c27fc65d9_0_20
