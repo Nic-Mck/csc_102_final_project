@@ -18,8 +18,10 @@ from random import randint
 import board
 from digitalio import DigitalInOut, Direction, Pull
 from adafruit_matrixkeypad import Matrix_Keypad
+# pygame for audio
 import pygame
 
+# add grinch song, and win and lose sound
 pygame.mixer.init()
 pygame.mixer.music.load("./grinch.mp3")
 pygame.mixer.music.set_volume(0.8)
@@ -235,6 +237,8 @@ class Timer(PhaseThread):
     def __str__(self):
         return f"{self._min}:{self._sec}"
 
+# maps each letter to its phone-keypad digit
+# used to turn the passphrase into the keys the player must press
 KEYPAD_MAP = {
     "A": "2", "B": "2", "C": "2",
     "D": "3", "E": "3", "F": "3",
@@ -246,6 +250,8 @@ KEYPAD_MAP = {
     "W": "9", "X": "9", "Y": "9", "Z": "9"
 }
 
+# our themed lookup table: the screen shows an encrypted keyword
+# and the player finds it passphrase here
 KEYWORD_TO_PASSPHRASE = {
     "HATRED": "PULSE",
     "MAX": "DARTS",
@@ -254,6 +260,10 @@ KEYWORD_TO_PASSPHRASE = {
     "SLEIGH": "TRACK",
 }
 
+# Caser cipher: shifts every letter forward through the alphabet
+# wraaping from Z to A with modulo percent operator
+# players undo it by shifting back from the same amount
+# uses the global "rot" from bomb_configs.py as the shift amount
 def caesar_encrypt(plaintext: str, shift: int) -> str:
     result = []
     for char in plaintext.upper():
@@ -266,12 +276,14 @@ def caesar_encrypt(plaintext: str, shift: int) -> str:
 
 
 
+# converts a passphrase to the digits the players must press
 def passphrase_to_target(passphrase: str) -> str:
     return "".join(KEYPAD_MAP[c] for c in passphrase.upper() if c in KEYPAD_MAP)
 
 # the keypad phase
 class Keypad(PhaseThread):
     def __init__(self, component, target=None, shift=None, name="Keypad"):
+        # pick a random keyword, encrypt it with the shift, and find its passphrase
         self.keyword = random.choice(list(KEYWORD_TO_PASSPHRASE.keys()))
         self.shift = shift if shift is not None else random.randint(1, 25)
         self.encrypted_keyword = caesar_encrypt(keyword, self.shift)
@@ -321,6 +333,7 @@ class Keypad(PhaseThread):
             return "DEFUSED"
         else:
             return self._value
+        
 # wire cipher: (off digit, on digit)
 WIRE_CIPHER = {
     "Black":  ("2", "7"),
